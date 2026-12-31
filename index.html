@@ -3476,6 +3476,87 @@ body:has(#home.active) .festival-music-volume{grid-column:2 !important;width:68p
     margin-right: auto !important;
   }
 }
+
+
+/* 手機版：音樂控制縮小並移至固定底部，避免遮住標題、分類與返回按鈕 */
+@media (max-width:700px){
+  .festival-music-controls{
+    position:fixed !important;
+    top:auto !important;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 92px) !important;
+    right:8px !important;
+    left:auto !important;
+    width:132px !important;
+    min-width:0 !important;
+    max-width:calc(100vw - 16px) !important;
+    padding:6px 7px !important;
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:4px !important;
+    border-radius:12px !important;
+    box-sizing:border-box !important;
+  }
+  .festival-music-toggle{
+    grid-column:1 !important;
+    justify-self:stretch !important;
+    width:100% !important;
+    white-space:normal !important;
+    font-size:.66rem !important;
+    padding:6px 4px !important;
+    line-height:1.15 !important;
+  }
+  .festival-volume-label{grid-column:1 !important;font-size:.64rem !important}
+  .festival-music-volume{grid-column:1 !important;width:100% !important;height:16px !important}
+  body:has(#home.active) .festival-music-controls{
+    top:8px !important;
+    bottom:auto !important;
+    right:8px !important;
+    left:auto !important;
+    width:142px !important;
+    max-width:calc(100vw - 16px) !important;
+    padding:7px 8px !important;
+    grid-template-columns:1fr !important;
+    gap:4px !important;
+    border-radius:38% 38% 40% 40% / 30% 30% 48% 48% !important;
+  }
+  body:has(#home.active) .festival-music-controls:before{font-size:.68rem !important}
+  body:has(#home.active) .festival-music-toggle{grid-column:1 !important;justify-self:stretch !important;font-size:.62rem !important;padding:5px 3px !important}
+  body:has(#home.active) .festival-volume-label{grid-column:1 !important}
+  body:has(#home.active) .festival-music-volume{grid-column:1 !important;width:100% !important}
+}
+/* 所有「返回祭典小島」按鈕在一般、懸停、按下及焦點狀態都維持珊瑚紅 */
+#playRoom .play-head>.play-back,
+#miniGame .mini-head>.play-back:last-child,
+#marketRoom .market-back,
+#gyotakuRoom .easter-back,
+#catalog .catalog-island-back,
+#detail .detail-island-back,
+#compare .feature-island-back,
+#home .island-return,
+button[aria-label*="返回祭典小島"]{
+  background:linear-gradient(135deg,#ed805b,#d95749) !important;
+  color:#fff !important;
+  border:2px solid #fff8e8 !important;
+  box-shadow:0 4px 0 #a9463d !important;
+}
+#playRoom .play-head>.play-back:hover,
+#miniGame .mini-head>.play-back:last-child:hover,
+#marketRoom .market-back:hover,
+#gyotakuRoom .easter-back:hover,
+#catalog .catalog-island-back:hover,
+#detail .detail-island-back:hover,
+#compare .feature-island-back:hover,
+#playRoom .play-head>.play-back:active,
+#miniGame .mini-head>.play-back:last-child:active,
+#marketRoom .market-back:active,
+#gyotakuRoom .easter-back:active,
+#catalog .catalog-island-back:active,
+#detail .detail-island-back:active,
+#compare .feature-island-back:active{
+  background:linear-gradient(135deg,#ed805b,#d95749) !important;
+  color:#fff !important;
+}
+
 </style>
 <script>
 (()=>{
