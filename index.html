@@ -3645,3 +3645,52 @@ button[aria-label*="返回祭典小島"]{
 })();
 </script>
 </body></html>
+
+/* 手機最終定位統一：返回小島固定右上，音樂控制固定在其正下方；不隨內容捲動 */
+@media (max-width:700px){
+  /* 避免 view 切換動畫或 transform 讓 fixed 變成相對內容定位 */
+  .view.active{animation:none !important;transform:none !important;}
+  .view.active > *{ }
+
+  /* 所有有「返回祭典小島」的館／遊戲頁，使用同一個右上角位置 */
+  #playRoom .play-head>.play-back,
+  #miniGame .mini-head>.play-back:last-child,
+  #memory .mini-head>.play-back:last-child,
+  #marketRoom .market-back,
+  #gyotakuRoom .easter-back,
+  #catalog .catalog-island-back,
+  #detail .detail-island-back,
+  #compare .feature-island-back{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    right:10px !important;left:auto !important;bottom:auto !important;
+    z-index:2147483001 !important;
+    margin:0 !important;
+    transform:none !important;-webkit-transform:none !important;
+    max-width:calc(100vw - 20px) !important;
+    white-space:nowrap !important;
+  }
+
+  /* 音樂控制緊接返回按鈕下方，留出間距，避免互相重疊 */
+  .festival-music-controls{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 62px) !important;
+    bottom:auto !important;
+    right:10px !important;left:auto !important;
+    z-index:2147483000 !important;
+    width:164px !important;min-width:0 !important;
+    max-width:calc(100vw - 20px) !important;
+    box-sizing:border-box !important;
+    transform:none !important;-webkit-transform:none !important;
+    will-change:auto !important;
+  }
+
+  /* 主島維持原本氣球音樂控制，不顯示返回按鈕下方的版型 */
+  body:has(#home.active) .festival-music-controls{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    bottom:auto !important;right:10px !important;left:auto !important;
+    width:142px !important;max-width:calc(100vw - 20px) !important;
+    z-index:2147483000 !important;
+  }
+}
