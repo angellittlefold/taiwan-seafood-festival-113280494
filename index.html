@@ -1216,6 +1216,142 @@ body { position: relative !important; }
  #memory>.memory-shell>.panel{padding:12px}
 }
 
+
+/* iOS／Android 最終覆寫：固定在視窗，不遮擋主要內容 */
+@media screen and (max-width:700px){
+  html, body, main.container, main.container > .view, .view.active{
+    transform:none !important;
+    -webkit-transform:none !important;
+    filter:none !important;
+    perspective:none !important;
+    contain:none !important;
+    animation:none !important;
+  }
+
+  /* 所有展館及遊戲的返回小島按鈕 */
+  #playRoom .play-head > .play-back,
+  #miniGame .mini-head > .play-back:last-child,
+  #marketRoom .market-back,
+  #gyotakuRoom .easter-back,
+  #catalog .catalog-island-back,
+  #detail .detail-island-back,
+  #compare .feature-island-back{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    right:8px !important;
+    left:auto !important;
+    bottom:auto !important;
+    z-index:2147483001 !important;
+    min-height:36px !important;
+    height:auto !important;
+    width:auto !important;
+    max-width:calc(100vw - 16px) !important;
+    margin:0 !important;
+    padding:6px 9px !important;
+    border-radius:13px !important;
+    font-size:.72rem !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+    opacity:.88 !important;
+    box-sizing:border-box !important;
+    transform:none !important;
+    -webkit-transform:none !important;
+  }
+
+  /* 第一館詳細介紹：返回魚種列表在左上，與返回小島錯開 */
+  #detail .detail-nav{
+    display:block !important;
+    min-height:48px !important;
+    margin:0 0 10px !important;
+    padding:0 !important;
+  }
+  #detail .detail-list-back{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    left:8px !important;
+    right:auto !important;
+    bottom:auto !important;
+    z-index:2147483002 !important;
+    min-height:36px !important;
+    max-width:calc(100vw - 178px) !important;
+    margin:0 !important;
+    padding:6px 8px !important;
+    font-size:.70rem !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+    opacity:.88 !important;
+    box-sizing:border-box !important;
+    transform:none !important;
+    -webkit-transform:none !important;
+  }
+
+  /* 音樂控制：緊接返回小島下方，縮小並半透明 */
+  body #festivalMusicControls,
+  body .festival-music-controls{
+    position:fixed !important;
+    top:calc(env(safe-area-inset-top, 0px) + 52px) !important;
+    right:8px !important;
+    left:auto !important;
+    bottom:auto !important;
+    z-index:2147483000 !important;
+    width:126px !important;
+    min-width:0 !important;
+    max-width:calc(100vw - 16px) !important;
+    margin:0 !important;
+    padding:5px 6px !important;
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:3px !important;
+    border-radius:11px !important;
+    background:rgba(255,250,235,.78) !important;
+    border:1px solid rgba(231,180,162,.85) !important;
+    box-shadow:0 2px 7px rgba(30,70,85,.12) !important;
+    opacity:.86 !important;
+    box-sizing:border-box !important;
+    transform:none !important;
+    -webkit-transform:none !important;
+    will-change:auto !important;
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+  }
+  body #festivalMusicControls .festival-music-toggle,
+  body .festival-music-controls .festival-music-toggle{
+    grid-column:1 !important;
+    width:100% !important;
+    min-height:25px !important;
+    padding:4px 5px !important;
+    font-size:.64rem !important;
+    line-height:1.15 !important;
+  }
+  body #festivalMusicControls .festival-volume-label,
+  body .festival-music-controls .festival-volume-label{
+    grid-column:1 !important;
+    font-size:.61rem !important;
+    line-height:1.1 !important;
+  }
+  body #festivalMusicControls .festival-music-volume,
+  body .festival-music-controls .festival-music-volume{
+    grid-column:1 !important;
+    width:100% !important;
+    height:13px !important;
+  }
+
+  /* 主島維持原本氣球造型，但同樣縮小、半透明並固定 */
+  body:has(#home.active) #festivalMusicControls,
+  body:has(#home.active) .festival-music-controls{
+    top:calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    right:8px !important;
+    width:126px !important;
+    min-width:0 !important;
+    max-width:calc(100vw - 16px) !important;
+    padding:6px !important;
+    opacity:.86 !important;
+  }
+  body:has(#home.active) .festival-music-controls:before{
+    font-size:.64rem !important;
+  }
+}
+
 </style>
 
 <style id="festival-town-css">
